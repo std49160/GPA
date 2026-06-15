@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เที่ยวชุมพร - ประตูสู่ภาคใต้</title>
+    <style>
+        /* --- Google Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap');
+
+        /* --- Custom Properties (Theme สีทะเล/ธรรมชาติ) --- */
+        :root {
+            --primary-blue: #00a8cc;
+            --secondary-blue: #0c7b93;
+            --nature-green: #2fa499;
+            --sunny-yellow: #ffd369;
+            --dark-blue: #14274e;
+            --light-bg: #f4f9f9;
+            --white: #ffffff;
+            --transition-smooth: all 0.4s ease-in-out;
+        }
+
+        /* --- Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--light-bg);
+            color: var(--dark-blue);
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Sticky Navbar --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(5px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--nature-green);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-blue);
+            font-weight: 400;
+            transition: var(--transition-smooth);
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+            background-color: var(--primary-blue);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.35)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            max-width: 600px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        /* --- Content Sections (Zig-Zag) --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .destination-section {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+
+        .destination-section:last-child {
+            margin-bottom: 2rem;
+        }
+
+        /* สลับซ้าย-ขวา */
+        .destination-section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .dest-image {
+            flex: 1;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .dest-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .dest-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .dest-content {
+            flex: 1;
+        }
+
+        .dest-title {
+            font-size: 2rem;
+            color: var(--secondary-blue);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .dest-location {
+            display: inline-block;
+            font-size: 0.9rem;
+            background-color: var(--sunny-yellow);
+            color: var(--dark-blue);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .dest-desc {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-map {
+            display: inline-block;
+            text-decoration: none;
+            background-color: var(--nature-green);
+            color: var(--white);
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 10px rgba(47, 164, 153, 0.3);
+        }
+
+        .btn-map:hover {
+            background-color: var(--secondary-blue);
+            box-shadow: 0 4px 15px rgba(12, 123, 147, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- Intersection Observer Scroll Animation --- */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            visibility: hidden;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+            visibility: visible;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 3rem 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-contact h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--sunny-yellow);
+        }
+
+        .footer-contact p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .back-to-top {
+            margin-top: 1.5rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .back-to-top:hover {
+            color: var(--sunny-yellow);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            opacity: 0.5;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            width: 100%;
+        }
+
+        /* --- Keyframes สำหรับ Hero --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive Design (Mobile & Tablet) --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.6rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .container {
+                padding: 3rem 1.5rem;
+            }
+
+            /* เปลี่ยน Layout ซิกแซกเป็นแนวตั้งบนมือถือ */
+            .destination-section, 
+            .destination-section:nth-child(even) {
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-bottom: 4rem;
+            }
+
+            .dest-image img {
+                height: 250px;
+            }
+
+            .dest-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">🌴 เที่ยว<span>ชุมพร</span></a>
+            <ul class="nav-links">
+                <li><a href="#matsei">จุดชมวิวเขามัทรี</a></li>
+                <li><a href="#thung-wualaen">หาดทุ่งวัวแล่น</a></li>
+                <li><a href="#koh-ran-pet">เกาะร้านเป็ดร้านไก่</a></li>
+                <li><a href="#pithak">เกาะพิทักษ์</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>เที่ยวชุมพร</h1>
+        <p>ประตูสู่ภาคใต้ ค้นพบเสน่ห์หาดทรายสวย ทะเลใส และธรรมชาติที่ยังสมบูรณ์</p>
+    </section>
+
+    <main class="container">
+
+        <section id="matsei" class="destination-section fade-in-section">
+            <div class="dest-image">
+                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=400&h=300&q=80" alt="จุดชมวิวเขามัทรี">
+            </div>
+            <div class="dest-content">
+                <h2 class="dest-title">จุดชมวิวเขามัทรี</h2>
+                <span class="dest-location">อ.เมืองชุมพร</span>
+                <p class="dest-desc">จุดชมวิวยอดฮิตที่สามารถมองเห็นทัศนียภาพได้แบบ 360 องศา ไฮไลท์สำคัญคือการชมพระอาทิตย์ตกดินและวิถีชีวิตชาวประมงปากน้ำชุมพร บนยอดเขายังมีรูปเคารพเจ้าแม่กวนอิมให้ได้สักการะ และมีร้านกาแฟรสชาติดีพร้อมวิวหลักล้านให้คุณได้นั่งห้อยขาหย่อนใจ</p>
+                <a href="https://maps.google.com" target="_blank" class="btn-map">📍 ดูแผนที่</a>
+            </div>
+        </section>
+
+        <section id="thung-wualaen" class="destination-section fade-in-section">
+            <div class="dest-image">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=400&h=300&q=80" alt="หาดทุ่งวัวแล่น">
+            </div>
+            <div class="dest-content">
+                <h2 class="dest-title">หาดทุ่งวัวแล่น</h2>
+                <span class="dest-location">อ.ปะทิว</span>
+                <p class="dest-desc">ชายหาดที่มีชื่อเสียงที่สุดแห่งหนึ่งของชุมพร ชายหาดโค้งยาวสุดสายตา เม็ดทรายสีขาวนวลและนุ่มละเอียด น้ำทะเลตื้นและใสสะอาด เหมาะแก่การเล่นน้ำพักผ่อน บรรยากาศเงียบสงบ ไม่พลุกพล่าน มีรีสอร์ทและร้านอาหารทะเลสดๆ คอยให้บริการตลอดแนวชายหาด</p>
+                <a href="https://maps.google.com" target="_blank" class="btn-map">📍 ดูแผนที่</a>
+            </div>
+        </section>
+
+        <section id="koh-ran-pet" class="destination-section fade-in-section">
+            <div class="dest-image">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&h=300&q=80" alt="เกาะร้านเป็ดร้านไก่">
+            </div>
+            <div class="dest-content">
+                <h2 class="dest-title">เกาะร้านเป็ดเกาะร้านไก่</h2>
+                <span class="dest-location">อ.ปะทิว</span>
+                <p class="dest-desc">สวรรค์ของนักดำน้ำตื้นและดำน้ำลึก เป็นเกาะหินปูนขนาดเล็กที่ไม่มีคนอาศัยอยู่ แต่ใต้ท้องทะเลกลับอุดมสมบูรณ์ไปด้วยปะการังสีทอง ดอกไม้ทะเลฝูงใหญ่ และไฮไลท์สำคัญอย่าง "ฉลามวาฬ" ยักษ์ใหญ่ใจดีแห่งท้องทะเลที่มักแวะเวียนมาให้นักท่องเที่ยวได้ยลโฉมอยู่บ่อยครั้ง</p>
+                <a href="https://maps.google.com" target="_blank" class="btn-map">📍 ดูแผนที่</a>
+            </div>
+        </section>
+
+        <section id="pithak" class="destination-section fade-in-section">
+            <div class="dest-image">
+                <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=400&h=300&q=80" alt="เกาะพิทักษ์">
+            </div>
+            <div class="dest-content">
+                <h2 class="dest-title">เกาะพิทักษ์</h2>
+                <span class="dest-location">อ.หลังสวน</span>
+                <p class="dest-desc">สัมผัสวิถีชีวิตชุมชนชาวประมงแบบโฮมสเตย์แท้ๆ บนเกาะเล็กๆ ที่เงียบสงบ รอบเกาะมีน้ำทะเลใสและแนวปะการังให้ดำน้ำ กิจกรรมยอดฮิตคือการกินอาหารทะเลสดๆ ล่องเรือไดหมึก และในช่วงที่น้ำลดเต็มที่ คุณสามารถเดินข้ามทะเลจากฝั่งโขงครามไปยังเกาะพิทักษ์ได้เลยทีเดียว</p>
+                <a href="https://maps.google.com" target="_blank" class="btn-map">📍 ดูแผนที่</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-contact">
+                <h4>연 Contact Us | การท่องเที่ยวจังหวัดชุมพร</h4>
+                <p>สมาคมธุรกิจการท่องเที่ยวจังหวัดชุมพร โทร: 077-XXX-XXX</p>
+                <p>อีเมล: info@travelchumphon.go.th | เปิดทำการทุกวัน 08.30 - 16.30 น.</p>
+            </div>
+            <a href="#" class="back-to-top">⬆ กลับสู่ด้านบน (Back to Top)</a>
+            <div class="copyright">
+                &copy; 2026 เที่ยวชุมพร Guide Web. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Intersection Observer สำหรับ Fade-In Animation ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const fadeSections = document.querySelectorAll('.fade-in-section');
+
+            const options = {
+                root: null, // ใช้ viewport เป็นเกณฑ์
+                threshold: 0.15, // เริ่มทำซ้ำเมื่อองค์ประกอบโผล่มาแล้ว 15%
+                rootMargin: "0px 0px -50px 0px" // เผื่อระยะขอบล่างนิดหน่อยให้สมูทขึ้น
+            };
+
+            const observer = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // เมื่อแสดงผลแล้ว สามารถเลิกจับตาดูได้เลยเพื่อประสิทธิภาพของเว็บไซต์
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, options);
+
+            fadeSections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        // --- ระบบ Smooth Scroll เสริมกรณีต้องการควบคุมผ่าน JS (คุมควบคู่กับ CSS scroll-behavior) ---
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                if(targetId === '#') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const targetSection = document.querySelector(targetId);
+                    if(targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
