@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator - เครื่องคำนวณเกรดเฉลี่ย</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ตั้งค่าเริ่มต้น (Global & Pastel Theme) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: #F0F4F8; /* สีฟ้าพาสเทลอ่อน */
+            color: #4A5568;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .calculator-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 700px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(160, 174, 192, 0.25);
+        }
+
+        h1 {
+            color: #6C63FF; /* สีม่วงพาสเทลหลัก */
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* --- สไตล์ของตาราง/รายการวิชา --- */
+        .subject-list {
+            margin-bottom: 1.5rem;
+        }
+
+        .subject-row {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1fr auto;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            background-color: #F7FAFC;
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #CBD5E0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+            background-color: #ffffff;
+            height: 45px; /* ขนาดเหมาะกับการใช้นิ้วแตะ */
+        }
+
+        input:focus, select:focus {
+            border-color: #6C63FF;
+        }
+
+        /* --- ปุ่มต่างๆ (Buttons) --- */
+        .btn {
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 45px;
+        }
+
+        .btn-add {
+            background-color: #EBF8FF;
+            color: #3182CE;
+            border: 1px dashed #3182CE;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-add:hover {
+            background-color: #BEE3F8;
+        }
+
+        .btn-calc {
+            background-color: #6C63FF;
+            color: #ffffff;
+            width: 100%;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-calc:hover {
+            background-color: #5B54E0;
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background-color: #FED7D7;
+            color: #E53E3E;
+            width: 45px;
+            border-radius: 8px;
+        }
+
+        .btn-delete:hover {
+            background-color: #FEB2B2;
+        }
+
+        /* --- ส่วนแสดงผลลัพธ์ (Result Card) --- */
+        .result-container {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, #EBF4FF 0%, #E8E8FF 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            display: none; /* ซ่อนไว้ตอนแรก */
+            border: 1px solid #D6E4FF;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .result-gpa {
+            font-size: 3rem;
+            font-weight: 600;
+            color: #6C63FF;
+            margin: 0.5rem 0;
+        }
+
+        .result-message {
+            font-size: 1.05rem;
+            color: #4A5568;
+            font-weight: 400;
+        }
+
+        /* --- ข้อความแจ้งเตือน Error --- */
+        .error-message {
+            color: #E53E3E;
+            background-color: #FFF5F5;
+            border: 1px solid #FED7D7;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ปรับแต่งสำหรับหน้าจอมือถือ (Responsive Mobile) --- */
+        @media (max-width: 580px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .calculator-card {
+                padding: 1.25rem;
+                border-radius: 16px;
+            }
+            .subject-row {
+                grid-template-columns: 1fr 1fr; /* ปรับเป็น 2 คอลัมน์บนมือถือ */
+                gap: 0.5rem;
+            }
+            /* ให้ช่องชื่อวิชาและปุ่มลบยืดเต็มแถวของตัวเองภายในกล่องพาสเทล */
+            .subject-row input[type="text"] {
+                grid-column: span 2;
+            }
+            .subject-row select {
+                grid-column: span 1;
+            }
+            .subject-row input[type="number"] {
+                grid-column: span 1;
+            }
+            .btn-delete {
+                grid-column: span 2;
+                width: 100%;
+                height: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h1>📊 เครื่องคำนวณเกรดเฉลี่ย (GPA)</h1>
+        
+        <div class="error-message" id="error-box">⚠️ กรุณากรอกข้อมูลให้ครบถ้วน และหน่วยกิตต้องมากกว่า 0</div>
+
+        <div class="subject-list" id="subject-container">
+            <div class="subject-row">
+                <input type="text" placeholder="ชื่อวิชา (ไม่บังคับ)" class="sub-name">
+                <select class="sub-grade">
+                    <option value="" disabled selected>เลือกเกรด</option>
+                    <option value="4.0">A (4.0)</option>
+                    <option value="3.5">B+ (3.5)</option>
+                    <option value="3.0">B (3.0)</option>
+                    <option value="2.5">C+ (2.5)</option>
+                    <option value="2.0">C (2.0)</option>
+                    <option value="1.5">D+ (1.5)</option>
+                    <option value="1.0">D (1.0)</option>
+                    <option value="0.0">F (0.0)</option>
+                </select>
+                <input type="number" placeholder="หน่วยกิต" min="0.5" step="0.5" class="sub-credit">
+                <button class="btn btn-delete" onclick="deleteRow(this)">🗑️</button>
+            </div>
+        </div>
+
+        <button class="btn btn-add" id="btn-add-row">➕ เพิ่มวิชา</button>
+        <button class="btn btn-calc" id="btn-calculate">🧮 คำนวณ GPA</button>
+
+        <div class="result-container" id="result-box">
+            <div class="result-message">เกรดเฉลี่ยของคุณคือ</div>
+            <div class="result-gpa" id="gpa-output">4.00</div>
+            <div class="result-message" id="gpa-quote">ยอดเยี่ยมมาก! รักษามาตรฐานนี้ไว้ต่อไปนะ</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('subject-container');
+            const btnAdd = document.getElementById('btn-add-row');
+            const btnCalc = document.getElementById('btn-calculate');
+            const errorBox = document.getElementById('error-box');
+            const resultBox = document.getElementById('result-box');
+            const gpaOutput = document.getElementById('gpa-output');
+            const gpaQuote = document.getElementById('gpa-quote');
+
+            // --- ฟังก์ชันสร้างและเพิ่มแถววิชาใหม่ ---
+            btnAdd.addEventListener('click', () => {
+                const newRow = document.createElement('div');
+                newRow.className = 'subject-row';
+                newRow.innerHTML = `
+                    <input type="text" placeholder="ชื่อวิชา (ไม่บังคับ)" class="sub-name">
+                    <select class="sub-grade">
+                        <option value="" disabled selected>เลือกเกรด</option>
+                        <option value="4.0">A (4.0)</option>
+                        <option value="3.5">B+ (3.5)</option>
+                        <option value="3.0">B (3.0)</option>
+                        <option value="2.5">C+ (2.5)</option>
+                        <option value="2.0">C (2.0)</option>
+                        <option value="1.5">D+ (1.5)</option>
+                        <option value="1.0">D (1.0)</option>
+                        <option value="0.0">F (0.0)</option>
+                    </select>
+                    <input type="number" placeholder="หน่วยกิต" min="0.5" step="0.5" class="sub-credit">
+                    <button class="btn btn-delete" onclick="deleteRow(this)">🗑️</button>
+                `;
+                container.appendChild(newRow);
+                errorBox.style.display = 'none'; // ซ่อน error เมื่อมีการกดเพิ่มแถว
+            });
+
+            // --- ฟังก์ชันคำนวณเกรดเฉลี่ย ---
+            btnCalc.addEventListener('click', () => {
+                const rows = document.querySelectorAll('.subject-row');
+                let totalPoints = 0;
+                let totalCredits = 0;
+                let hasError = false;
+
+                rows.forEach(row => {
+                    const gradeSelect = row.querySelector('.sub-grade').value;
+                    const creditInput = row.querySelector('.sub-credit').value;
+
+                    // ตรวจสอบข้อมูลความถูกต้อง (Error Handling)
+                    if (gradeSelect === "" || creditInput === "" || parseFloat(creditInput) <= 0) {
+                        hasError = true;
+                    }
+
+                    if (!hasError) {
+                        const grade = parseFloat(gradeSelect);
+                        const credit = parseFloat(creditInput);
+                        totalPoints += (grade * credit);
+                        totalCredits += credit;
+                    }
+                });
+
+                // แสดงผลลัพธ์หรือแจ้งเตือน Error
+                if (hasError) {
+                    errorBox.style.display = 'block';
+                    resultBox.style.display = 'none';
+                } else {
+                    errorBox.style.display = 'none';
+                    
+                    // สูตรคำนวณ GPAX = ผลรวม(เกรด * หน่วยกิต) / ผลรวม(หน่วยกิต)
+                    const gpa = totalPoints / totalCredits;
+                    const finalGpa = gpa.toFixed(2); // แปลงทศนิยม 2 ตำแหน่ง
+
+                    // อัปเดตข้อความให้กำลังใจตามช่วงคะแนน
+                    let quote = "";
+                    if (gpa >= 3.50) {
+                        quote = "🌟 ยอดเยี่ยมที่สุด! คุณเก่งมากๆ รักษาความภูมิใจนี้ไว้นะ";
+                    } else if (gpa >= 3.00) {
+                        quote = "👍 เก่งมากเลย! ความพยายามของคุณส่งผลลัพธ์ที่ดีแล้วนะ";
+                    } else if (gpa >= 2.00) {
+                        quote = "💪 ทำได้ดีแล้วครับ! พยายามต่อไป เทอมหน้าลุยใหม่ให้ดียิ่งขึ้น";
+                    } else {
+                        quote = "❤️ เป็นกำลังใจให้นะ อย่าเพิ่งท้อถอย ทุกความพยายามพัฒนาตัวเราได้เสมอ";
+                    }
+
+                    // แสดงผลลัพธ์ลงการ์ด
+                    gpaOutput.innerText = finalGpa;
+                    gpaQuote.innerText = quote;
+                    resultBox.style.display = 'block';
+                }
+            });
+        });
+
+        // --- ฟังก์ชันลบแถว (ต้องประกาศไว้นอก DOMContentLoaded เพื่อให้ onclick เรียกถึง) ---
+        function deleteRow(button) {
+            const container = document.getElementById('subject-container');
+            const rows = container.querySelectorAll('.subject-row');
+            
+            // ข้อกำหนด: ต้องมีอย่างน้อย 1 แถวเสมอในการคำนวณ
+            if (rows.length > 1) {
+                button.parentElement.remove();
+                document.getElementById('error-box').style.display = 'none';
+            } else {
+                alert("ต้องมีรายการวิชาอย่างน้อย 1 วิชาสำหรับการคำนวณเกรดครับ");
+            }
+        }
+    </script>
+</body>
+</html>
